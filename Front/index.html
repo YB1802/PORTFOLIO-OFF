@@ -12,8 +12,8 @@
 <!-- Menu -->
 <header>
     <a href="#accueil"><b>Yohann BOYER</b></a>
-    <button class="burger" onclick="menu.classList.toggle('ouvert')">☰</button>
-    <nav id="menu" onclick="menu.classList.remove('ouvert')">
+    <button class="burger" aria-label="Ouvrir le menu">☰</button>
+    <nav id="menu">
         <a href="#accueil">Accueil</a>
         <a href="#parcours">Parcours</a>
         <a href="#alternance">Professionnel</a>
@@ -117,12 +117,16 @@
             <p>Alternance dans le domaine de l'informatique</p>
             <a class="bouton" href="assets/CV-yohann.pdf" target="_blank">Télécharger mon CV</a>
         </div>
-        <form class="carte" action="mailto:yohann.boyerpro@gmail.com" method="post" enctype="text/plain">
+        <form class="carte" id="form-contact">
             <h3>Envoyez-moi un message</h3>
-            <input name="Nom" placeholder="Votre nom" required>
-            <input name="Email" type="email" placeholder="votre@email.com" required>
-            <textarea name="Message" placeholder="Votre message..." required></textarea>
+            <input name="nom" placeholder="Votre nom" maxlength="100" required>
+            <input name="email" type="email" placeholder="votre@email.com" maxlength="200" required>
+            <input name="entreprise" placeholder="Entreprise (facultatif)" maxlength="150">
+            <!-- Champ piège anti-robot, invisible pour les humains -->
+            <input name="site" class="piege" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <textarea name="message" placeholder="Votre message..." minlength="10" maxlength="5000" required></textarea>
             <button class="bouton">Envoyer le message</button>
+            <p id="statut-contact" class="statut" role="status"></p>
         </form>
     </div>
 </section>
@@ -133,11 +137,7 @@
     <p>© 2026 Yohann BOYER. Tous droits réservés.</p>
 </footer>
 
-<!-- Fait apparaître les blocs quand ils arrivent à l'écran -->
-<script>
-    const observateur = new IntersectionObserver(blocs => blocs.forEach(b => b.isIntersecting && b.target.classList.add("visible")));
-    document.querySelectorAll(".anim").forEach(bloc => observateur.observe(bloc));
-</script>
+<script src="js/main.js"></script>
 
 </body>
 </html>

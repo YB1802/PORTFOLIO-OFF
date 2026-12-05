@@ -41,7 +41,7 @@ nav a {
 }
 
 nav a:hover {
-    opacity: 0,7;
+    opacity: 0.7;
 }
 /* Section*/
 section {
@@ -201,4 +201,25 @@ footer {
     h1 {
         font-size: 2.5rem;
     }
+}
+
+/* Formulaire de contact : champ piège et messages */
+.piege {
+    position: absolute;
+    left: -9999px;
+}
+.bouton:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+.statut {
+    margin: 12px 0 0;
+}
+.statut.succes {
+    color: var(--vert);
+    font-weight: 600;
+}
+.statut.erreur {
+    color: #b91c1c;
+    font-weight: 600;
 }
