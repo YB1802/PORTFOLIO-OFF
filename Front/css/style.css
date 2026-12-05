@@ -43,14 +43,36 @@ nav a {
 nav a:hover {
     opacity: 0.7;
 }
+
+/* lien du menu de la section affichée */
+nav a.actif {
+    border-bottom: 2px solid white;
+}
 /* Section*/
 section {
     padding: 60px 5%;
+    scroll-margin-top: 50px; /* le titre ne passe plus sous le menu fixe */
+}
+
+.gris {
+    background: #f4f6f4;
 }
 
 h2 {
     color: var(--vert);
     font-size: 2.2rem;
+}
+
+/* petit trait sous les titres */
+h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    margin: 10px auto 0;
+    border-radius: 2px;
+    background: var(--vert);
+    opacity: 0.4;
 }
 /* Accueil*/
 #accueil {
@@ -92,8 +114,42 @@ h1 {
     background: var(--vert);
     color: white;
 }
+.bouton:hover {
+    filter: brightness(1.2);
+}
 .blanc {
     background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+.blanc:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+.boutons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+/* pastille "Disponible" */
+.dispo {
+    margin: 0;
+    padding: 6px 16px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    font-weight: 600;
+}
+.point {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: #4ade80;
+    animation: clignote 1.6s infinite;
+}
+@keyframes clignote {
+    50% { opacity: 0.3; }
 }
 /* Pour les cartes*/
 .grille {
@@ -109,6 +165,10 @@ h1 {
     border-radius: 8px;
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
     text-align: left;
+    transition: 0.2s;
+}
+.carte:hover {
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.15);
 }
 .grille .carte {
     text-align: center;
@@ -144,6 +204,11 @@ h1 {
 }
 
 /* Pour formulaire*/
+input:focus, textarea:focus {
+    outline: 2px solid var(--vert);
+    border-color: transparent;
+}
+
 input,textarea {
     width: 100%;
     padding: 10px;
@@ -158,6 +223,9 @@ footer {
     background: #111827;
     color: #d1d5db;
     padding: 30px;
+}
+.liens-footer a:hover {
+    text-decoration: underline;
 }
 
 /* animation pour apparition*/
@@ -222,4 +290,24 @@ footer {
 .statut.erreur {
     color: #b91c1c;
     font-weight: 600;
+}
+
+/* Lien dans une carte blanche */
+.lien {
+    color: var(--vert);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* si la personne a désactivé les animations dans son système */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .anim, .point {
+        animation: none;
+        transition: none;
+        opacity: 1;
+        transform: none;
+    }
 }

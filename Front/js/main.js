@@ -41,3 +41,11 @@ formulaire.addEventListener("submit", async (e) => {
         bouton.textContent = "Envoyer le message";
     }
 });
+
+// Souligne dans le menu la section en train d'être lue
+const liensMenu = document.querySelectorAll("nav a");
+const suiviSections = new IntersectionObserver(sections => sections.forEach(s => {
+    if (!s.isIntersecting) return;
+    liensMenu.forEach(lien => lien.classList.toggle("actif", lien.getAttribute("href") === "#" + s.target.id));
+}), { rootMargin: "-50% 0px -50% 0px" });
+document.querySelectorAll("section").forEach(section => suiviSections.observe(section));
